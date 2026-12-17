@@ -1,0 +1,64 @@
+# Compiled Elisp & Native Compilation (jit) caches
+*.elc
+*.eln
+*.eld
+eln-cache/
+
+.cache
+.recentf
+.smex-items
+org-roam.db
+
+vendor/
+
+# Installed packages (re-downloaded automatically by package.el / straight.el / elpaca)
+elpa/
+straight/
+elpaca/
+quelpa/
+.cask/
+
+# Tree-sitter compiled grammars (rebuilt per machine/OS)
+tree-sitter/
+
+# Auto-save, backup, and lock files
+*~
+\#*\#
+.\#*
+auto-save-list/
+backups/
+tramp
+
+# Persistent session state, history, and bookmarks
+places
+recentf
+history
+savehist
+ido.last
+smex-items
+bookmarks
+projectile-bookmarks.eld
+projectile.cache
+transient/
+eshell/history
+eshell/lastdir
+url/
+request/
+ac-comphist.dat
+lsp-session-v1
+.lsp-session-v1
+
+# Org-mode caches & temporary files
+.org-id-locations
+org-clock-save.el
+*.tex~
+
+# Custom-set-variables (uncomment if you don't want Emacs's M-x customize dirtying git)
+# custom.el
+
+# Credentials & local machine overrides
+authinfo
+authinfo.gpg
+.authinfo
+.authinfo.gpg
+local.el

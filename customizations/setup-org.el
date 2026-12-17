@@ -35,4 +35,7 @@
  'org-babel-load-languages
  '((python . t) (lisp . t)))
 
-(setq inferior-lisp-program "flatpak-spawn --host /usr/bin/sbcl")
+(setq inferior-lisp-program
+      (if my/is-flatpak
+          "flatpak-spawn --host /usr/bin/sbcl"
+        "sbcl"))

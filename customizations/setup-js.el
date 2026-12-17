@@ -36,7 +36,7 @@
   :config
   (setf (alist-get '(js-mode typescript-mode typescriptreact-mode)
                    eglot-server-programs nil nil #'equal)
-        '("flatpak-spawn" "--host" "typescript-language-server" "--stdio"))
+        (my/host-command "typescript-language-server" "--stdio"))
 
   (cl-defmethod jsonrpc-connection-send :before ((connection eglot-lsp-server)
                                                  &key method params &allow-other-keys)

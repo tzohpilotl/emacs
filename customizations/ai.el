@@ -6,7 +6,7 @@
 (defun my/agent-shell-portal-inhibit (orig-fn &rest args)
   "Use org.freedesktop.portal.Inhibit instead of system-sleep in Flatpak."
   (if (and (eq system-type 'gnu/linux)
-           (file-exists-p "/.flatpak-info"))
+           my/is-flatpak)
       (condition-case nil
           (let* ((buf (current-buffer))
                  ;; Flag 4 = Suspend (blocks idle sleep, allows screen blanking)
@@ -40,7 +40,9 @@
 (use-package agent-shell
   :ensure t
   :custom
-  (agent-shell-anthropic-claude-acp-command '("flatpak-spawn" "--host" "/home/mario/.n/bin/node" "/home/mario/.n/bin/claude-agent-acp"))
+  (agent-shell-anthropic-claude-acp-command
+   (my/host-command (expand-file-name "~/.n/bin/node")
+                    (expand-file-name "~/.n/bin/claude-agent-acp")))
   :config
   (advice-add 'agent-shell--inhibit-sleep :around #'my/agent-shell-portal-inhibit)
   (advice-add 'agent-shell--uninhibit-sleep :around #'my/agent-shell-portal-uninhibit))

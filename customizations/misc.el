@@ -3,7 +3,7 @@
 (fset 'yes-or-no-p 'y-or-n-p)
 
 ;; handle ctr+g differently when running in a terminal
-(unless (display-graphic-p)
+(when (and my/is-flatpak (not (display-graphic-p)))
   ;; Change the terminal's hardware SIGINT character from C-g (7) to C-] (29)
   ;; so pressing C-g doesn't trigger a SIGINT that kills Flatpak's wrapper.
   (set-quit-char 29)

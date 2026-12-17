@@ -10,7 +10,7 @@
 (add-to-list 'package-archives
              '("gnu" . "https://elpa.gnu.org/packages/") t)
 (add-to-list 'package-archives
-             '("nongnu" . "https://nongnu.org") t)
+             '("nongnu" . "https://elpa.nongnu.org/nongnu/") t)
 (add-to-list 'package-archives
              '("melpa" . "https://melpa.org/packages/") t)
 (add-to-list 'package-archives
@@ -143,6 +143,19 @@
 ;; Add a directory to our load path so that when you `load` things
 ;; below, Emacs knows where to look for the corresponding file.
 (add-to-list 'load-path "~/.config/emacs/customizations")
+
+;; Detect whether Emacs is running inside a Flatpak sandbox.  Must be
+;; defined before the customizations below are loaded.
+(defconst my/is-flatpak
+  (or (file-exists-p "/.flatpak-info")
+      (getenv "FLATPAK_ID"))
+  "Non-nil when Emacs runs inside a Flatpak sandbox.")
+
+(defun my/host-command (&rest argv)
+  "Return ARGV, prefixed with `flatpak-spawn --host' inside Flatpak."
+  (if my/is-flatpak
+      (append '("flatpak-spawn" "--host") argv)
+    argv))
 
 ;; Sets up exec-path-from-shell so that Emacs will use the correct
 ;; environment variables

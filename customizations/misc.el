@@ -30,4 +30,4 @@
 (setq ediff-window-setup-function 'ediff-setup-function-plain)
 
 ;; markdown
-(require 'md-mode)
+;;(require 'md-mode)

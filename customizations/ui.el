@@ -43,13 +43,16 @@
   (setq modus-themes-italic-constructs t
         modus-themes-bold-constructs nil)
 
-  (modus-themes-load-theme 'modus-vivendi)
+  (modus-themes-load-theme 'modus-operandi)
 
   (define-key global-map (kbd "<f5>") #'modus-themes-toggle))
 
 ;; increase font size for better readability
-;; (set-face-font 'default "Iosevka")
-(set-face-font 'default "AtkynsonMono NFP")
+;; Patched DejaVu Sans Mono Nerd Font: text + Nerd-Font glyphs share
+;; metrics, so icons align on the baseline (matches the i3 bar).
+(set-face-font 'default "DejaVuSansM Nerd Font")
+;; (set-face-font 'default "NotoSansMono")
+;; (set-face-font 'default "AtkynsonMono NFP")
 ;; (set-face-font 'default "AtkynsonMono NFP Medium")
 (set-face-attribute 'default nil :height 120)
 

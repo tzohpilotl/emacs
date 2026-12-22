@@ -83,3 +83,12 @@
   (add-hook hook #'jinx-mode))
 (keymap-global-set "M-$" #'jinx-correct)
 (keymap-global-set "C-M-$" #'jinx-languages)
+
+(defun my-fns/emacs-restart-daemon ()                               
+      "Restart the Emacs daemon cleanly."
+      (interactive)                                     
+      (save-some-buffers t)
+      (let ((cmd (concat invocation-directory invocation-name)))
+        (call-process-shell-command                          
+         (format "%s --daemon &" cmd))
+        (kill-emacs)))

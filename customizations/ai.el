@@ -37,12 +37,24 @@
            "Close")))
     (apply orig-fn args)))
 
+(use-package shell-maker
+  :ensure t)
+
+(use-package acp
+  :ensure t)
+
 (use-package agent-shell
+  :after (shell-maker acp)
   :ensure t
   :custom
   (agent-shell-anthropic-claude-acp-command
-   (my/host-command (expand-file-name "~/.n/bin/node")
-                    (expand-file-name "~/.n/bin/claude-agent-acp")))
+   ;; Derive from N_PREFIX (imported from the shell by exec-path-from-shell,
+   ;; init.el) so the shared config works on each machine's own `n' prefix
+   ;; (~/.local here, ~/.n elsewhere). Absolute paths are required because
+   ;; `my/host-command' may run these via `flatpak-spawn --host'.
+   (let ((n-prefix (or (getenv "N_PREFIX") (expand-file-name "~/.local"))))
+     (my/host-command (expand-file-name "bin/node" n-prefix)
+                      (expand-file-name "bin/claude-agent-acp" n-prefix))))
   :config
   (advice-add 'agent-shell--inhibit-sleep :around #'my/agent-shell-portal-inhibit)
   (advice-add 'agent-shell--uninhibit-sleep :around #'my/agent-shell-portal-uninhibit))

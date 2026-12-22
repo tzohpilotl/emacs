@@ -91,6 +91,9 @@
     org-roam
     slime
 
+    ;; markdown
+    markdown-mode
+
     ;; cosmetic
     svg-tag-mode
     spacemacs-theme
@@ -114,7 +117,10 @@
   (when (not (package-installed-p p))
     (package-install p)))
 
-(when (memq window-system '(mac ns x pgtk))
+;; Also run under a daemon: at `--daemon' startup `window-system' is nil, so a
+;; bare window-system check would skip this and leave PATH/N_PREFIX unimported
+;; for every client frame (agent-shell could not find node, etc.).
+(when (or (daemonp) (memq window-system '(mac ns x pgtk)))
   (require 'exec-path-from-shell)
   ;; CRUCIAL FOR LINUX: Tells Emacs to read files like .bashrc/.zshrc properly
   (setq exec-path-from-shell-arguments '("-l" "-i")) 
@@ -134,7 +140,7 @@
 ;; Adding this code will make Emacs enter yaml mode whenever you open
 ;; a .yml file
 (add-to-list 'load-path "~/.config/emacs/vendor")
-(add-to-list 'load-path "~/.config/emacs/vendor/md-mode")
+;;(add-to-list 'load-path "~/.config/emacs/vendor/md-mode")
 
 ;;;;
 ;; Customization
@@ -168,6 +174,8 @@
 ;; These customizations change the way emacs looks and disable/enable
 ;; some user interface elements
 (load "ui.el")
+;; Mode line styled after the tmux status bar (needs modus-themes from ui.el).
+(load "status.el")
 ;;(load "tags.el")
 
 ;; These customizations make editing a bit nicer.

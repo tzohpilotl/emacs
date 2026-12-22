@@ -8,6 +8,7 @@ eln-cache/
 .recentf
 .smex-items
 org-roam.db
+projects
 
 vendor/
 

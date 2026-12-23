@@ -50,10 +50,8 @@
 ;; increase font size for better readability
 ;; Patched DejaVu Sans Mono Nerd Font: text + Nerd-Font glyphs share
 ;; metrics, so icons align on the baseline (matches the i3 bar).
-(set-face-font 'default "DejaVuSansM Nerd Font")
-;; (set-face-font 'default "NotoSansMono")
+(set-face-attribute 'default nil :family "DejaVuSansM Nerd Font")
 ;; (set-face-font 'default "AtkynsonMono NFP")
-;; (set-face-font 'default "AtkynsonMono NFP Medium")
 (set-face-attribute 'default nil :height 120)
 
 ;; Uncomment the lines below by removing semicolons and play with the

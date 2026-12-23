@@ -174,8 +174,12 @@
 ;; These customizations change the way emacs looks and disable/enable
 ;; some user interface elements
 (load "ui.el")
+
 ;; Mode line styled after the tmux status bar (needs modus-themes from ui.el).
 (load "status.el")
+
+(load "host-local.el" t)
+
 ;;(load "tags.el")
 
 ;; These customizations make editing a bit nicer.

@@ -9,6 +9,7 @@ eln-cache/
 .smex-items
 org-roam.db
 projects
+host-local.el
 
 vendor/
 

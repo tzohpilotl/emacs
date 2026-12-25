@@ -39,7 +39,9 @@
                            :underline nil)
       ;; Current buffer name = Modus blue + bold, like tmux's active window.
       (set-face-attribute 'mode-line-buffer-id nil
-                           :foreground blue
+                           ;; Themes may name their own accent (tempo does).
+                           :foreground (let ((accent (modus-themes-get-color-value 'accent-text t)))
+                                         (if (stringp accent) accent blue))
                            :weight 'bold))))
 
 ;; Apply now, and after every Modus theme (re)load / toggle.

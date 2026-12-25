@@ -43,7 +43,7 @@
   (setq modus-themes-italic-constructs t
         modus-themes-bold-constructs nil)
 
-  (modus-themes-load-theme 'modus-operandi)
+  (modus-themes-load-theme 'tempo-tui)
 
   (define-key global-map (kbd "<f5>") #'modus-themes-toggle))
 

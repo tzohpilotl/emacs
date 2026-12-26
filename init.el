@@ -199,6 +199,7 @@
 (load "setup-js.el")
 (load "setup-vue.el")
 (load "setup-org.el")
+(load "setup-c.el")
 
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
